@@ -6,12 +6,13 @@
 <title>رحلة العائلة | لندن ٢٠٢٦</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 :root{
   --sky:#e9eef4; --paper:#ffffff; --ink:#0e1b2a; --slate:#5b6b7c; --line:#dbe3ec;
   --red:#dc241f; --blue:#003688; --green:#00782a; --brown:#b36305; --gold:#b8935a;
-  --coffee:#6f4e37; --rain:#7fa8cc; --shadow:0 16px 40px rgba(14,27,42,.10); --radius:20px;
+  --coffee:#6f4e37; --shadow:0 16px 40px rgba(14,27,42,.10); --radius:20px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -19,51 +20,57 @@ body{margin:0;background:
     radial-gradient(circle at 100% 0%, rgba(0,54,136,.06), transparent 40%),
     radial-gradient(circle at 0% 20%, rgba(220,36,31,.05), transparent 35%),
     linear-gradient(180deg,var(--sky) 0%, #f6f8fa 30%, #f6f8fa 100%);
-  color:var(--ink); font-family:'IBM Plex Sans Arabic','Almarai',Tahoma,Arial,sans-serif; line-height:1.8;}
-h1,h2,h3,.display{font-family:'Almarai','IBM Plex Sans Arabic',sans-serif}
-.eng{font-family:'Oswald',sans-serif; letter-spacing:.04em}
+  color:var(--ink); font-family:'IBM Plex Sans Arabic','IBM Plex Sans',Tahoma,Arial,sans-serif; line-height:1.8;}
+h1,h2,h3{font-family:'IBM Plex Sans Arabic',sans-serif; font-weight:700}
+.eng{font-family:'IBM Plex Sans',sans-serif; letter-spacing:.04em}
 a{color:var(--blue); text-decoration:none}
 button{font:inherit; cursor:pointer}
 .container{width:min(1180px,92vw); margin:auto}
 
+/* ---------- roundel motif (London spirit, not a photo) ---------- */
+.roundel{display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; border:4px solid var(--red); position:relative; flex:0 0 auto}
+.roundel:before{content:""; position:absolute; right:-2px; left:-2px; top:50%; height:5px; background:var(--blue); transform:translateY(-50%)}
+.roundel.sm{width:16px;height:16px;border-width:3px}
+.roundel.sm:before{height:3px}
+
 /* ---------- topbar ---------- */
 .topbar{position:sticky; top:0; z-index:60; background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
-.topbar .inner{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 0}
-.brand{display:flex; align-items:center; gap:10px; font-weight:800; color:var(--ink)}
-.brand .dot{width:12px;height:12px;border-radius:50%;background:var(--red)}
+.topbar .inner{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 0; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:10px; font-weight:700; color:var(--ink)}
 .quicknav{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px}
 .quicknav::-webkit-scrollbar{display:none}
 .qn-item{flex:0 0 auto; width:11px; height:11px; border-radius:50%; border:2px solid var(--paper); box-shadow:0 0 0 1.5px var(--line); cursor:pointer; transition:transform .15s}
 .qn-item:hover{transform:scale(1.35)}
-.printbtn{border:1px solid var(--line); background:#fff; color:var(--ink); padding:7px 13px; border-radius:999px; font-size:13px}
+.topbtns{display:flex; gap:8px}
+.pillbtn{border:1px solid var(--line); background:#fff; color:var(--ink); padding:7px 13px; border-radius:999px; font-size:13px}
+.pillbtn.active{background:var(--ink); color:#fff; border-color:var(--ink)}
 
 /* ---------- hero ---------- */
 .hero{position:relative; overflow:hidden; background:linear-gradient(160deg,#0e1b2a 0%, #0d2947 55%, #06121f 100%); color:#fff; padding:38px 0 34px}
 .hero .container{position:relative; z-index:2}
-.hero-top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap}
 .eyebrow{display:flex; align-items:center; gap:8px; color:#a9c2dd; font-size:13px; letter-spacing:.08em}
 .eyebrow .line{width:26px; height:2px; background:var(--red)}
-.hero h1{font-size:clamp(32px,5.2vw,58px); margin:8px 0 6px; color:#fff}
+.hero h1{font-size:clamp(30px,5vw,54px); margin:10px 0 6px; color:#fff}
 .hero h1 em{font-style:normal; color:#f2d88f}
-.hero .sub{color:#c8d7e6; max-width:640px; margin:0; font-size:16.5px}
-.skyline{width:100%; height:auto; display:block; margin-top:22px; opacity:.95}
-.hero-cards{display:grid; grid-template-columns:1.05fr .95fr; gap:16px; margin-top:26px; align-items:stretch}
-.info-card{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:18px 20px; backdrop-filter:blur(4px)}
-.info-card h3{margin:0 0 10px; font-size:16px; color:#f2d88f; display:flex; align-items:center; gap:8px}
-.info-row{display:flex; justify-content:space-between; gap:10px; font-size:14px; padding:6px 0; border-bottom:1px dashed rgba(255,255,255,.14); color:#dde8f2}
+.hero .sub{color:#c8d7e6; max-width:640px; margin:0; font-size:16px}
+.hero-cards{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:26px; align-items:stretch}
+.info-card{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:16px 18px; backdrop-filter:blur(4px)}
+.info-card h3{margin:0 0 10px; font-size:15px; color:#f2d88f; display:flex; align-items:center; gap:8px}
+.info-row{display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:5px 0; border-bottom:1px dashed rgba(255,255,255,.14); color:#dde8f2}
 .info-row:last-child{border-bottom:0}
 .info-row a{color:#9fd6e4}
-.countdown{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:6px}
-.cd-box{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:14px; padding:12px 6px; text-align:center}
-.cd-box strong{display:block; font-size:26px; font-family:'Oswald',sans-serif; color:#f2d88f}
-.cd-box span{font-size:11px; color:#b9cadb}
-.note-alt{margin-top:10px; font-size:12.5px; color:#c8d7e6; background:rgba(220,36,31,.14); border:1px solid rgba(220,36,31,.35); padding:9px 11px; border-radius:12px}
-.note-alt a{color:#ffd7d7}
+.countdown{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:2px}
+.cd-box{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:12px; padding:10px 4px; text-align:center}
+.cd-box strong{display:block; font-size:22px; font-family:'IBM Plex Sans',sans-serif; color:#f2d88f}
+.cd-box span{font-size:10.5px; color:#b9cadb}
+.cd-note{margin-top:8px; font-size:11.5px; color:#c8d7e6}
+.backup-note{font-size:12.5px; color:#dde8f2; line-height:1.7}
+.backup-note a{color:#9fd6e4}
 
-/* ---------- tube nav (signature) ---------- */
+/* ---------- tube nav ---------- */
 .tube-wrap{padding:34px 0 10px}
 .tube-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:16px; flex-wrap:wrap}
-.tube-head h2{margin:0; font-size:24px}
+.tube-head h2{margin:0; font-size:23px}
 .tube-head .eng{color:var(--slate); font-size:12.5px}
 .tube-scroll{overflow-x:auto; padding:10px 4px 18px}
 .tube-track{position:relative; display:flex; align-items:center; min-width:960px; padding:0 10px}
@@ -79,10 +86,10 @@ button{font:inherit; cursor:pointer}
 /* ---------- weather strip ---------- */
 .weather-wrap{padding:14px 0 30px}
 .weather-scroll{display:flex; gap:12px; overflow-x:auto; padding:6px 4px 12px; scrollbar-width:thin}
-.wcard{flex:0 0 168px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px; box-shadow:var(--shadow)}
+.wcard{flex:0 0 178px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px; box-shadow:var(--shadow)}
 .wcard .d{font-size:12.5px; color:var(--slate)}
 .wcard .icon{font-size:26px; margin:6px 0}
-.wcard .temp{font-family:'Oswald',sans-serif; font-size:22px}
+.wcard .temp{font-family:'IBM Plex Sans',sans-serif; font-size:21px}
 .wcard .temp small{font-size:12px; color:var(--slate); font-weight:400}
 .wcard .tag{display:inline-block; font-size:10.5px; padding:2px 8px; border-radius:999px; margin-top:6px}
 .tag.live{background:#e6f4ea; color:#1b7a3d}
@@ -92,19 +99,26 @@ button{font:inherit; cursor:pointer}
 /* ---------- day sections ---------- */
 .day{padding:26px 0}
 .day-head{display:flex; align-items:center; gap:14px; margin-bottom:14px; flex-wrap:wrap}
-.day-num{width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-family:'Oswald',sans-serif; font-size:18px; background:var(--st,#dc241f); flex:0 0 auto}
-.day-titles h2{margin:0; font-size:22px}
+.day-num{width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-family:'IBM Plex Sans',sans-serif; font-size:17px; background:var(--st,#dc241f); flex:0 0 auto}
+.day-titles h2{margin:0; font-size:21px}
 .day-titles .eng{color:var(--slate); font-size:12.5px}
-.day-badge{margin-inline-start:auto; display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-size:13px; box-shadow:var(--shadow)}
+.day-badge{display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-size:13px; box-shadow:var(--shadow)}
 .day-badge .tag{font-size:10.5px; padding:2px 8px; border-radius:999px}
+.day-actions{margin-inline-start:auto; display:flex; gap:8px}
+.icon-btn{border:1px solid var(--line); background:#fff; border-radius:10px; padding:7px 10px; font-size:12.5px}
+.icon-btn.primary{background:var(--ink); color:#fff; border-color:var(--ink)}
 
 .timeline{display:grid; gap:10px}
-.event{display:grid; grid-template-columns:76px 1fr auto; gap:12px; align-items:center; background:#fff; border:1px solid var(--line); border-inline-start:6px solid var(--cat,#5b6b7c); border-radius:16px; padding:13px 15px}
-.event .time{font-family:'Oswald',sans-serif; font-size:14px; color:var(--ink); text-align:center}
+.event{display:grid; grid-template-columns:92px 1fr auto; gap:12px; align-items:start; background:#fff; border:1px solid var(--line); border-inline-start:6px solid var(--cat,#5b6b7c); border-radius:16px; padding:13px 15px}
+.event .time{font-family:'IBM Plex Sans',sans-serif; font-size:13.5px; color:var(--ink); text-align:center; padding-top:2px}
+.event .time .sugg-tag{display:block; font-size:9.5px; color:var(--slate); margin-top:3px; font-family:'IBM Plex Sans Arabic'}
+.event .time .free-tag{display:block; font-size:11px; color:var(--slate)}
 .event .body b{display:block; font-size:14.5px; color:var(--ink)}
 .event .body p{margin:3px 0 0; font-size:13px; color:#4b5968}
-.event .go{font-size:12px; background:#eef3f8; color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:7px 10px; white-space:nowrap}
-.event .go:hover{background:#e3ecf5}
+.event .dur{display:inline-block; margin-top:6px; font-size:11.5px; color:#3d6b52; background:#eaf5ee; padding:3px 9px; border-radius:999px}
+.event .gap-note{display:block; margin-top:5px; font-size:11.5px; color:#8a6d1f; background:#fbf3e0; padding:3px 9px; border-radius:999px; width:fit-content}
+.event .evt-actions{display:flex; flex-direction:column; gap:6px}
+.event .evt-actions button{font-size:11px; border:1px solid var(--line); background:#f7f9fb; border-radius:8px; padding:5px 8px}
 .sub-links{margin-top:6px; display:flex; flex-wrap:wrap; gap:6px}
 .sub-links a{font-size:11.5px; background:#f4f7fa; border:1px solid var(--line); padding:4px 8px; border-radius:999px}
 
@@ -112,9 +126,11 @@ button{font:inherit; cursor:pointer}
 .cat-coffee{--cat:#6f4e37} .cat-walk{--cat:#00782a} .cat-train{--cat:#003688} .cat-taxi{--cat:#a1284b} .cat-sleep{--cat:#33414f}
 .cat-dessert{--cat:#c9497a}
 
+.add-event-row{padding:10px 0 0}
+
 @media(max-width:760px){
-  .event{grid-template-columns:56px 1fr; }
-  .event .go{grid-column:1/-1}
+  .event{grid-template-columns:64px 1fr; }
+  .event .evt-actions{grid-column:1/-1; flex-direction:row}
 }
 
 /* ---------- legend ---------- */
@@ -124,103 +140,136 @@ button{font:inherit; cursor:pointer}
 
 /* ---------- extras ---------- */
 .extras{padding:30px 0 20px}
-.extras-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px}
 .card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
 .card h3{margin:0 0 12px; font-size:18px; display:flex; align-items:center; gap:8px}
-.checklist{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.checklist{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
 .checklist li{display:flex; align-items:center; gap:10px; padding:9px 10px; border:1px solid var(--line); border-radius:12px; font-size:14px}
 .checklist input{width:18px; height:18px; accent-color:var(--red)}
 .checklist li.done label{text-decoration:line-through; color:#9aa7b3}
 .add-row{display:flex; gap:8px; margin-top:12px}
 .add-row input{flex:1; border:1px solid var(--line); border-radius:10px; padding:9px 11px}
 .add-row button{background:var(--ink); color:#fff; border:0; border-radius:10px; padding:9px 14px; font-size:13px}
+@media(max-width:700px){.checklist{grid-template-columns:1fr}.hero-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.hero-cards{grid-template-columns:1fr}}
 
-.album-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
-.slot{aspect-ratio:1/1; border-radius:14px; border:2px dashed var(--line); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; background:#f7f9fb; cursor:pointer}
-.slot img{width:100%; height:100%; object-fit:cover}
-.slot .plus{font-size:22px; color:#9aa7b3}
-.slot input[type=file]{position:absolute; inset:0; opacity:0; cursor:pointer}
-.album-note{font-size:12px; color:var(--slate); margin-top:10px}
+/* ---------- modal ---------- */
+.modal-backdrop{position:fixed; inset:0; background:rgba(3,13,25,.68); z-index:200; display:none; align-items:center; justify-content:center; padding:20px}
+.modal-backdrop.open{display:flex}
+.modal{width:min(560px,96vw); max-height:92vh; overflow:auto; background:#fff; border-radius:22px; box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.modal-head{display:flex; justify-content:space-between; align-items:center; padding:16px 18px; border-bottom:1px solid #e7edf2; position:sticky; top:0; background:#fff; z-index:2}
+.modal-head h3{margin:0; font-size:17px}
+.close{border:0; background:#edf3f7; border-radius:50%; width:32px; height:32px; cursor:pointer}
+.modal-body{padding:18px; display:grid; gap:12px}
+.field label{display:block; font-size:12.5px; color:#546174; margin-bottom:5px}
+.field input, .field select, .field textarea{width:100%; border:1px solid #cfdbe5; border-radius:10px; padding:9px 10px; background:#fff; font-family:inherit}
+.field textarea{min-height:70px; resize:vertical}
+.two-col{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.modal-actions{display:flex; gap:8px; justify-content:flex-end; padding:14px 18px; border-top:1px solid #e7edf2}
+.btn{border:0; border-radius:10px; padding:9px 14px; cursor:pointer; font-size:13.5px}
+.btn.primary{background:var(--ink); color:#fff}
+.btn.secondary{background:#edf3f7; color:var(--ink)}
+.btn.danger{background:#fbe7eb; color:#a51f37; margin-left:auto}
 
-@media(max-width:900px){.extras-grid{grid-template-columns:1fr}}
-@media(max-width:700px){.hero-cards{grid-template-columns:1fr}.countdown{grid-template-columns:repeat(4,1fr)}.album-grid{grid-template-columns:repeat(3,1fr)}}
+.toast{position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 18px; border-radius:999px; font-size:13.5px; z-index:300; opacity:0; pointer-events:none; transition:opacity .25s}
+.toast.show{opacity:1}
 
 .footer{padding:30px 0 46px; color:var(--slate); font-size:13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
-.footer .printbtn{background:#fff}
 
 @media print{
-  .topbar,.tube-wrap,.printbtn,.extras{display:none !important}
+  .topbar,.tube-wrap,.pillbtn,.extras,.day-actions,.evt-actions{display:none !important}
   .hero{background:#0e1b2a !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
   body{background:#fff}
 }
+.export-mode .day-actions, .export-mode .evt-actions{display:none !important}
 </style>
 </head>
 <body>
 
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">إضافة فعالية</h3>
+      <button class="close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="two-col">
+        <div class="field"><label>الوقت (مثلا 3:00 عصرًا)</label><input id="f-time" placeholder="أو اتركه فاضي"></div>
+        <div class="field"><label>التصنيف</label>
+          <select id="f-cat">
+            <option value="wake">🌄 استيقاظ</option>
+            <option value="food">🍽️ أكل (فطور/غداء/عشاء)</option>
+            <option value="coffee">☕ قهوة</option>
+            <option value="walk">🎉 تمشية / معلم</option>
+            <option value="dessert">🍰 تحلية</option>
+            <option value="train">🚈 قطار</option>
+            <option value="taxi">🚕 تنقل بالسيارة</option>
+            <option value="flight">✈️ طيران</option>
+            <option value="arrival">🔰 وصول</option>
+            <option value="sleep">🛌 نوم</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>العنوان</label><input id="f-title" placeholder="اسم الفعالية"></div>
+      <div class="field"><label>تفاصيل (اختياري)</label><textarea id="f-desc" placeholder="وصف قصير"></textarea></div>
+      <div class="two-col">
+        <div class="field"><label>مدة تقريبية (اختياري)</label><input id="f-dur" placeholder="مثلا ~ساعة"></div>
+        <div class="field"><label>رابط خريطة (اختياري)</label><input id="f-link" placeholder="https://maps.app.goo.gl/..."></div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn danger" id="deleteBtn" onclick="deleteFromModal()">حذف</button>
+      <button class="btn secondary" onclick="closeModal()">إلغاء</button>
+      <button class="btn primary" onclick="saveFromModal()">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <div class="topbar">
   <div class="container inner">
-    <div class="brand"><span class="dot"></span> رحلة العائلة إلى لندن</div>
+    <div class="brand"><span class="roundel sm"></span> رحلة العائلة إلى لندن</div>
     <div class="quicknav" id="quicknav"></div>
-    <button class="printbtn" onclick="window.print()">🖨️ طباعة الخطة</button>
+    <div class="topbtns">
+      <button class="pillbtn" id="editToggle" onclick="toggleEdit()">✏️ تعديل الجدول</button>
+      <button class="pillbtn" onclick="resetDays()">↺ استعادة الأصلي</button>
+      <button class="pillbtn" onclick="window.print()">🖨️ طباعة</button>
+    </div>
   </div>
 </div>
 
 <section class="hero">
   <div class="container">
-    <div class="hero-top">
-      <div>
-        <div class="eyebrow"><span class="line"></span> LONDON · 17–25 JULY 2026</div>
-        <h1>تسع أيام في <em>لندن</em></h1>
-        <p class="sub">جدول العائلة الكامل — الطيران، الفنادق، المشاوير، الأكل، والطقس، كل شي بمكان وحد يفتح بسهولة من الجوال.</p>
-      </div>
-    </div>
-
-    <svg class="skyline" viewBox="0 0 1200 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
-      <g fill="none" stroke="#3a5878" stroke-width="1.4" opacity=".7">
-        <rect x="40" y="90" width="26" height="60"/>
-        <rect x="90" y="70" width="20" height="80"/>
-        <rect x="980" y="60" width="30" height="90"/>
-        <rect x="1030" y="85" width="22" height="65"/>
-        <circle cx="900" cy="95" r="42"/>
-        <line x1="900" y1="53" x2="900" y2="145"/>
-        <line x1="858" y1="95" x2="942" y2="95"/>
-        <line x1="871" y1="66" x2="929" y2="124"/>
-        <line x1="871" y1="124" x2="929" y2="66"/>
-      </g>
-      <g fill="#0e1b2a" stroke="#dc241f" stroke-width="1.6">
-        <rect x="560" y="30" width="18" height="120" fill="#0e1b2a"/>
-        <rect x="552" y="20" width="34" height="14" rx="2" fill="#0e1b2a"/>
-        <rect x="566" y="4" width="6" height="18" fill="#0e1b2a"/>
-        <circle cx="569" cy="46" r="9" fill="none"/>
-      </g>
-      <g fill="#dc241f" opacity=".9">
-        <rect x="640" y="118" width="46" height="26" rx="3"/>
-        <rect x="646" y="108" width="34" height="12" rx="2"/>
-        <circle cx="650" cy="146" r="5" fill="#0e1b2a"/>
-        <circle cx="678" cy="146" r="5" fill="#0e1b2a"/>
-      </g>
-    </svg>
+    <div class="eyebrow"><span class="roundel sm"></span> LONDON · 17–25 JULY 2026</div>
+    <h1>تسع أيام في <em>لندن</em></h1>
+    <p class="sub">جدول العائلة الكامل — الطيران، الفندق، المشاوير، الأكل، والطقس، كل شي بمكان وحد يفتح بسهولة من الجوال، وتقدرون تعدّلونه براحتكم.</p>
 
     <div class="hero-cards">
       <div class="info-card">
-        <h3>🏨 الفندق ومواعيد الصلاة</h3>
-        <div class="info-row"><span>سنترال بارك هوتيل</span><a href="https://maps.app.goo.gl/yqiMfzVnFouxdTf48" target="_blank">افتح الخريطة ↗</a></div>
+        <h3>🏨 الفندق</h3>
+        <div class="info-row"><span>سنترال بارك هوتيل</span><a href="https://maps.app.goo.gl/yqiMfzVnFouxdTf48" target="_blank">الموقع ↗</a></div>
+      </div>
+      <div class="info-card">
+        <h3>🕌 مواعيد الصلاة</h3>
         <div class="info-row"><span>الفجر</span><span class="eng">03:00 ص</span></div>
         <div class="info-row"><span>الظهر</span><span class="eng">01:10 م</span></div>
         <div class="info-row"><span>العصر</span><span class="eng">05:25 م</span></div>
         <div class="info-row"><span>المغرب</span><span class="eng">09:19 م</span></div>
         <div class="info-row"><span>العشاء</span><span class="eng">10:47 م</span></div>
-        <div class="note-alt">🎡 ملاهي احتياطية إذا تغيّرت الخطط: <a href="https://maps.app.goo.gl/rWyVvEgrkhC6asfH9?g_st=ac" target="_blank">ثروبي بارك</a> · <a href="https://maps.app.goo.gl/RUy9CsyaJ8rSoujZ9" target="_blank">تسنقتون بارك</a></div>
       </div>
       <div class="info-card">
-        <h3>✈️ العد التنازلي لموعد الطيران</h3>
-        <div class="countdown" id="countdown">
+        <h3>🎡 ملاهي احتياطية</h3>
+        <p class="backup-note">لو تغيّرت الخطط: <a href="https://maps.app.goo.gl/rWyVvEgrkhC6asfH9?g_st=ac" target="_blank">ثروبي بارك ↗</a><br><a href="https://maps.app.goo.gl/RUy9CsyaJ8rSoujZ9" target="_blank">تسنقتون بارك ↗</a></p>
+      </div>
+      <div class="info-card">
+        <h3>✈️ العد التنازلي للإقلاع</h3>
+        <div class="countdown">
           <div class="cd-box"><strong id="cd-d">--</strong><span>يوم</span></div>
           <div class="cd-box"><strong id="cd-h">--</strong><span>ساعة</span></div>
           <div class="cd-box"><strong id="cd-m">--</strong><span>دقيقة</span></div>
           <div class="cd-box"><strong id="cd-s">--</strong><span>ثانية</span></div>
         </div>
-        <div class="note-alt" id="cd-note">الإقلاع الجمعة 17 يوليو الساعة 4:00 عصرًا من جدة</div>
+        <div class="cd-note" id="cd-note">الإقلاع الجمعة 17 يوليو 4:00 عصرًا من جدة</div>
       </div>
     </div>
   </div>
@@ -238,8 +287,8 @@ button{font:inherit; cursor:pointer}
 
 <section class="weather-wrap container">
   <div class="tube-head">
-    <h2>🌦️ الطقس والملابس بسرعة</h2>
-    <span class="eng">QUICK WEATHER + WHAT TO WEAR</span>
+    <h2>🌦️ الطقس واللبس الأنسب</h2>
+    <span class="eng">WEATHER & WHAT SUITS EACH DAY</span>
   </div>
   <div class="weather-scroll" id="weatherStrip"></div>
 </section>
@@ -248,22 +297,14 @@ button{font:inherit; cursor:pointer}
 
 <section class="extras container">
   <div class="tube-head">
-    <h2>🎒 أدوات العائلة</h2>
-    <span class="eng">PACKING LIST + FAMILY ALBUM</span>
+    <h2>🎒 قائمة الشنطة</h2>
+    <span class="eng">FAMILY PACKING LIST</span>
   </div>
-  <div class="extras-grid">
-    <div class="card">
-      <h3>✅ قائمة الشنطة</h3>
-      <ul class="checklist" id="checklist"></ul>
-      <div class="add-row">
-        <input type="text" id="newItem" placeholder="أضف شي جديد للقائمة...">
-        <button onclick="addItem()">إضافة</button>
-      </div>
-    </div>
-    <div class="card">
-      <h3>📸 ألبوم العائلة</h3>
-      <div class="album-grid" id="album"></div>
-      <div class="album-note">اضغطون على أي مربع لإضافة صورة من الجوال — تنحفظ على نفس الجهاز فقط، مو مشاركة سحابية.</div>
+  <div class="card">
+    <ul class="checklist" id="checklist"></ul>
+    <div class="add-row">
+      <input type="text" id="newItem" placeholder="أضف شي جديد للقائمة...">
+      <button onclick="addItem()">إضافة</button>
     </div>
   </div>
 </section>
@@ -271,12 +312,12 @@ button{font:inherit; cursor:pointer}
 <div class="container legend" id="legend"></div>
 
 <div class="footer container">
-  <span>صُنع لعائلتنا — لندن ٢٠٢٦ 🇬🇧</span>
-  <button class="printbtn" onclick="window.print()">🖨️ نسخة للطباعة</button>
+  <span><span class="roundel sm"></span> صُنع لعائلتنا — لندن ٢٠٢٦</span>
+  <button class="pillbtn" onclick="window.print()">🖨️ نسخة للطباعة</button>
 </div>
 
 <script>
-/* ================= DATA ================= */
+/* ================= DEFAULT DATA ================= */
 const LINE_COLORS = ['#dc241f','#003688','#00782a','#b36305','#dc241f','#003688','#00782a','#b36305','#dc241f'];
 
 const CAT_LABELS = {
@@ -285,139 +326,170 @@ const CAT_LABELS = {
   train:['🚈','قطار','cat-train'], taxi:['🚕','تنقل بالسيارة','cat-taxi'], sleep:['🛌','نوم','cat-sleep'], dessert:['🍰','تحلية','cat-dessert']
 };
 
-const days = [
-{ date:'الجمعة 17 يوليو', eng:'FRI 17', tag:'وصولنا', weather:{live:true, hi:26, lo:16, rain:5, cond:'صحو غالبًا، احتمال مطر خفيف', tip:'جاكيت خفيف مقاوم للمطر + حذاء مريح، ما تحتاجون معطف ثقيل'},
+// time: 'fixed' = وقت مؤكد من الجدول | 'suggested' = وقت مقترح مبني على اللي قبله | 'free' = براحتكم بدون وقت محدد
+function DEFAULT_DAYS(){ return [
+{ date:'الجمعة 17 يوليو', eng:'FRI 17', tag:'وصولنا', weather:{live:true, hi:26, lo:16, rain:5, tip:'جاكيت خفيف مقاوم للمطر + حذاء مريح، ما تحتاجون معطف ثقيل'},
   events:[
-    {t:'4:00 عصرًا', cat:'flight', title:'الإقلاع من جدة', desc:'الطيارة تقلع 4:00 عصرًا من مطار جدة'},
-    {t:'9:00 مساءً', cat:'arrival', title:'الوصول إلى لندن', desc:'التوجه للفندق والراحة بعد رحلة طويلة'},
-    {t:'—', cat:'food', title:'العشاء', desc:'شي قريب من الفندق أو توصيل عبر تطبيق ديليفرو', links:[['ديليفرو','https://deliveroo.co.uk']]},
-    {t:'12:00 ', cat:'sleep', title:'النوم', desc:'نوم مبكر نسبيًا بعد يوم السفر'},
+    {time:'4:00 عصرًا', timeType:'fixed', cat:'flight', title:'الإقلاع من جدة', desc:'', dur:'رحلة ~٦ ساعات إلى لندن'},
+    {time:'9:00 مساءً', timeType:'fixed', cat:'arrival', title:'الوصول إلى لندن', desc:'التوجه للفندق والراحة بعد رحلة طويلة', dur:'تسجيل الدخول ~٣٠ دقيقة'},
+    {time:'10:00 مساءً', timeType:'suggested', cat:'food', title:'العشاء', desc:'شي قريب من الفندق أو توصيل عبر تطبيق ديليفرو', dur:'~٤٥ دقيقة', gap:'يتبقى قبل النوم ~ساعة للراحة', links:[['ديليفرو','https://deliveroo.co.uk']]},
+    {time:'12:00', timeType:'fixed', cat:'sleep', title:'النوم', desc:''},
   ]},
-{ date:'السبت 18 يوليو', eng:'SAT 18', tag:'وصول بقية العائلة', weather:{live:true, hi:23, lo:15, rain:10, cond:'غيوم متفرقة، احتمال مطر خفيف', tip:'طبقة إضافية (سترة) للمسا، ومظلة صغيرة بالشنطة احتياط'},
+{ date:'السبت 18 يوليو', eng:'SAT 18', tag:'وصول بقية العائلة', weather:{live:true, hi:23, lo:15, rain:10, tip:'طبقة إضافية (سترة) للمسا، ومظلة صغيرة بالشنطة احتياط'},
   events:[
-    {t:'5:00 عصرًا', cat:'flight', title:'وصول بقية العائلة', desc:'تأكيد موعد الوصول 5:00 عصرًا'},
-    {t:'10:00 ص', cat:'wake', title:'الاستيقاظ', desc:''},
-    {t:'—', cat:'food', title:'الفطور', desc:'مختارات عديدة حسب المكان الي رايحين له أو جنب الفندق'},
-    {t:'—', cat:'walk', title:'حديقة كيوتو', desc:'أو تمشية بوسط المدينة إذا ما حبيتوا', links:[['خريطة الحديقة','https://maps.app.goo.gl/gVK2iLpewycToML66']]},
-    {t:'—', cat:'coffee', title:'القهوة', desc:'حسب المكان الي رايحين له'},
-    {t:'—', cat:'walk', title:'متحف البراندات', desc:'', links:[['الموقع','https://maps.app.goo.gl/chC7gNUoTGvaASZ89?g_st=ac']]},
-    {t:'3:00 عصرًا', cat:'food', title:'الغداء — ذا هيرون (تايلندي)', desc:'', links:[['الموقع','https://maps.app.goo.gl/39sS3vmN1fxGvvdL7?g_st=ac']]},
-    {t:'6:00 مساءً', cat:'walk', title:'هايد بارك', desc:'ممكن تركبون البوت لكن مباشرة لأنه يقفل 7:00', links:[['الحديقة','https://maps.app.goo.gl/xumPAr4i1GMLrSe47?g_st=ac'],['محطة البوت','https://maps.app.goo.gl/A8Mhj9iks97imL1X6']]},
-    {t:'—', cat:'coffee', title:'القهوة', desc:'نيرو، بلانك ستريت، بيرت، أو جو آند ذا جوس — كلها جنب الفندق ومتاحة أي وقت', links:[['الموقع','https://maps.app.goo.gl/HiTj4gxySZXPgmK79']]},
-    {t:'9:00 مساءً', cat:'food', title:'العشاء — ديشروم (هندي)', desc:'يلزم حجز مسبق، وفي خيارات ثانية لمن ما يبي هندي', links:[['الموقع','https://maps.app.goo.gl/DxpZZxQ1GYToHEUF6']]},
-    {t:'10:30', cat:'walk', title:'العودة سيرًا', desc:'تمشية خفيفة بالعودة للفندق'},
-    {t:'12:00', cat:'sleep', title:'النوم', desc:''},
+    {time:'10:00 ص', timeType:'fixed', cat:'wake', title:'الاستيقاظ', desc:''},
+    {time:'10:30 ص', timeType:'suggested', cat:'food', title:'الفطور', desc:'مختارات عديدة حسب المكان الي رايحين له أو جنب الفندق', dur:'~٤٥ دقيقة'},
+    {time:'11:30 ص', timeType:'suggested', cat:'walk', title:'حديقة كيوتو', desc:'أو تمشية بوسط المدينة إذا ما حبيتوا', dur:'~٤٥ دقيقة', links:[['خريطة الحديقة','https://maps.app.goo.gl/gVK2iLpewycToML66']]},
+    {time:'12:20 م', timeType:'suggested', cat:'coffee', title:'القهوة', desc:'حسب المكان الي رايحين له', dur:'~٢٠ دقيقة'},
+    {time:'1:00 م', timeType:'suggested', cat:'walk', title:'متحف البراندات', desc:'', dur:'~٤٥ دقيقة', gap:'يتبقى ~١٥ دقيقة قبل وصول الأقارب', links:[['الموقع','https://maps.app.goo.gl/chC7gNUoTGvaASZ89?g_st=ac']]},
+    {time:'2:00 م', timeType:'fixed', cat:'arrival', title:'وصول بقية العائلة', desc:'تأكيد موعد الوصول 2:00 ظهرًا', dur:'استقبال وتوجّه للفندق ~ساعة'},
+    {time:'6:00 مساءً', timeType:'fixed', cat:'walk', title:'هايد بارك', desc:'ممكن تركبون البوت لكن مباشرة لأنه يقفل 7:00', dur:'~ساعة', gap:'قبلها وقت حر ~٤ ساعات (استقرار الأقارب أو راحة)', links:[['الحديقة','https://maps.app.goo.gl/xumPAr4i1GMLrSe47?g_st=ac'],['محطة البوت','https://maps.app.goo.gl/A8Mhj9iks97imL1X6']]},
+    {time:'8:00 م', timeType:'suggested', cat:'coffee', title:'القهوة', desc:'نيرو، بلانك ستريت، بيرت، أو جو آند ذا جوس — كلها جنب الفندق ومتاحة أي وقت', dur:'~٢٠ دقيقة', links:[['الموقع','https://maps.app.goo.gl/HiTj4gxySZXPgmK79']]},
+    {time:'9:00 مساءً', timeType:'fixed', cat:'food', title:'العشاء — ديشروم (هندي)', desc:'يلزم حجز مسبق، وفي خيارات ثانية لمن ما يبي هندي', dur:'~ساعة', links:[['الموقع','https://maps.app.goo.gl/DxpZZxQ1GYToHEUF6']]},
+    {time:'10:30', timeType:'fixed', cat:'walk', title:'العودة سيرًا', desc:'تمشية خفيفة بالعودة للفندق'},
+    {time:'12:00', timeType:'fixed', cat:'sleep', title:'النوم', desc:''},
   ]},
-{ date:'الأحد 19 يوليو', eng:'SUN 19', tag:'يوم مرن', weather:{live:false, hi:26, lo:16, rain:30, cond:'غيوم — تقدير أولي، يُحدَّث قرب الموعد', tip:'ملابس طبقات + مظلة، ويُفضّل تبديله مع الاثنين لتفادي زحمة نهاية الأسبوع'},
+{ date:'الأحد 19 يوليو', eng:'SUN 19', tag:'يوم مرن', weather:{live:false, hi:26, lo:16, rain:30, tip:'ملابس طبقات + مظلة، ويُفضّل تبديله مع الاثنين لتفادي زحمة نهاية الأسبوع (تقدير أولي، تحقق قرب الموعد)'},
   events:[
-    {t:'9:00 ص', cat:'wake', title:'الاستيقاظ', desc:''},
-    {t:'—', cat:'food', title:'الفطور', desc:'محل بانكيك فلافي قريب من الفندق وجنب القطار، وخيارات ثانية بنفس المنطقة', links:[['فلافي فلافي بانكيك','https://maps.app.goo.gl/G1EJwLTDtssPmE3h9?g_st=ac'],['باستادا بيزووتر','https://maps.app.goo.gl/hudi79sEz6T2Lsaj9'],['لسس فيلس','https://maps.app.goo.gl/qkuuwBg7kYcsJATq6?g_st=ac']]},
-    {t:'10:30', cat:'train', title:'القطار', desc:'الرحلة تقريبًا ساعة، الوصول 11:30 مع نص ساعة فراغ لو تبون قهوة'},
-    {t:'—', cat:'coffee', title:'بلاك شييب', desc:'', links:[['الموقع','https://maps.app.goo.gl/dZcxxFZHPbjbFya57?g_st=ac']]},
-    {t:'12:00 ظهرًا', cat:'walk', title:'بيكسار إكسبيرينس', desc:'حجز مسبق ويحتاج تقريبًا ساعتين', links:[['الحجز','https://mundopixar.com/en/cities/london/tickets?flow=GR2q9VPz&tx_inline_iframe=%2Fdate-selection&tx_sessionDataId=a2f40a5e-7374-4fbf-97f6-8b727e782a55&tx_fullscreen_iframe=%2Ftime-selection%2F2026-07-19']]},
-    {t:'—', cat:'walk', title:'ببل بلانت لندن', desc:'محل تصوير جو، يحتاج تقريبًا ساعة', links:[['الموقع','https://maps.app.goo.gl/4LxbJMDwAtbLy8dE8']]},
-    {t:'3:30 عصرًا', cat:'food', title:'الغداء — بوكس بارك ويمبلي', desc:'', links:[['الموقع','https://maps.app.goo.gl/CuCsL47A6XypD5Lr7?g_st=ac']]},
-    {t:'5:00–8:00', cat:'walk', title:'أوت ليت لندن ديزاين', desc:'ممكن نتعشى هناك لو ودّينا نطوّل', links:[['الموقع','https://maps.app.goo.gl/46671cDDXUDPqGJf9?g_st=ac']]},
-    {t:'—', cat:'dessert', title:'هيفن لي ديزرت', desc:'ومحلات تحلية ثانية بالأوت ليت منها آيسكريم أمورينو', links:[['الموقع','https://maps.app.goo.gl/Zgtzr3JxF4gtYRy87']]},
-    {t:'8:30', cat:'train', title:'القطار — العودة للفندق', desc:''},
-    {t:'—', cat:'food', title:'العشاء', desc:'مطعم هندي (يحمّس) وفيه صيني وماليزي وإيطالي بنفس المنطقة، يقفلون 11:00، أو توصيل. بديل: هاليبي يقفل 11:30', links:[['خيارات المنطقة','https://maps.app.goo.gl/Hooq3m8PAgwAn65a7?g_st=ac'],['هاليبي','https://maps.app.goo.gl/ycLiZq7Yf8VtrcPd9']]},
-    {t:'12:00', cat:'sleep', title:'النوم', desc:''},
+    {time:'9:00 ص', timeType:'fixed', cat:'wake', title:'الاستيقاظ', desc:''},
+    {time:'9:15 ص', timeType:'suggested', cat:'food', title:'الفطور', desc:'محل بانكيك فلافي قريب من الفندق وجنب القطار، وخيارات ثانية بنفس المنطقة', dur:'~٤٥ دقيقة', gap:'يتبقى ~٣٠ دقيقة للوصول للمحطة', links:[['فلافي فلافي بانكيك','https://maps.app.goo.gl/G1EJwLTDtssPmE3h9?g_st=ac'],['باستادا بيزووتر','https://maps.app.goo.gl/hudi79sEz6T2Lsaj9'],['لسس فيلس','https://maps.app.goo.gl/qkuuwBg7kYcsJATq6?g_st=ac']]},
+    {time:'10:30', timeType:'fixed', cat:'train', title:'القطار', desc:'الرحلة تقريبًا ساعة، الوصول 11:30 مع نص ساعة فراغ لو تبون قهوة'},
+    {time:'11:30 ص', timeType:'suggested', cat:'coffee', title:'بلاك شييب', desc:'', dur:'~٢٥ دقيقة', links:[['الموقع','https://maps.app.goo.gl/dZcxxFZHPbjbFya57?g_st=ac']]},
+    {time:'12:00 ظهرًا', timeType:'fixed', cat:'walk', title:'بيكسار إكسبيرينس', desc:'حجز مسبق ويحتاج تقريبًا ساعتين', dur:'~ساعتين', links:[['الحجز','https://mundopixar.com/en/cities/london/tickets?flow=GR2q9VPz&tx_inline_iframe=%2Fdate-selection&tx_sessionDataId=a2f40a5e-7374-4fbf-97f6-8b727e782a55&tx_fullscreen_iframe=%2Ftime-selection%2F2026-07-19']]},
+    {time:'2:00 م', timeType:'suggested', cat:'walk', title:'ببل بلانت لندن', desc:'محل تصوير جو', dur:'~ساعة', links:[['الموقع','https://maps.app.goo.gl/4LxbJMDwAtbLy8dE8']]},
+    {time:'3:30 عصرًا', timeType:'fixed', cat:'food', title:'الغداء — بوكس بارك ويمبلي', desc:'', dur:'~ساعة', links:[['الموقع','https://maps.app.goo.gl/CuCsL47A6XypD5Lr7?g_st=ac']]},
+    {time:'5:00–8:00', timeType:'fixed', cat:'walk', title:'أوت ليت لندن ديزاين', desc:'ممكن نتعشى هناك لو ودّينا نطوّل', dur:'~٣ ساعات', links:[['الموقع','https://maps.app.goo.gl/46671cDDXUDPqGJf9?g_st=ac']]},
+    {time:'7:30 م', timeType:'suggested', cat:'dessert', title:'هيفن لي ديزرت', desc:'ومحلات تحلية ثانية بالأوت ليت منها آيسكريم أمورينو', dur:'~٢٠ دقيقة', links:[['الموقع','https://maps.app.goo.gl/Zgtzr3JxF4gtYRy87']]},
+    {time:'8:30', timeType:'fixed', cat:'train', title:'القطار — العودة للفندق', desc:''},
+    {time:'9:15 م', timeType:'suggested', cat:'food', title:'العشاء', desc:'مطعم هندي (يحمّس) وفيه صيني وماليزي وإيطالي بنفس المنطقة، يقفلون 11:00، أو توصيل. بديل: هاليبي يقفل 11:30', dur:'~ساعة', gap:'يتبقى ~ساعة وربع قبل النوم', links:[['خيارات المنطقة','https://maps.app.goo.gl/Hooq3m8PAgwAn65a7?g_st=ac'],['هاليبي','https://maps.app.goo.gl/ycLiZq7Yf8VtrcPd9']]},
+    {time:'12:00', timeType:'fixed', cat:'sleep', title:'النوم', desc:''},
   ]},
-{ date:'الاثنين 20 يوليو', eng:'MON 20', tag:'رحلة كانتربيري', weather:{live:false, hi:27, lo:16, rain:55, cond:'احتمال مطر أعلى — تقدير أولي', tip:'مهم: معطف مطر فعلي (مو مجرد جاكيت) وحذاء ما ينزلق، الغالب ممطر بكانتربيري'},
+{ date:'الاثنين 20 يوليو', eng:'MON 20', tag:'رحلة كانتربيري', weather:{live:false, hi:27, lo:16, rain:55, tip:'مهم: معطف مطر فعلي (مو مجرد جاكيت) وحذاء ما ينزلق، الغالب ممطر بكانتربيري (تقدير أولي)'},
   events:[
-    {t:'9:00 ص', cat:'wake', title:'الاستيقاظ', desc:''},
-    {t:'—', cat:'food', title:'الفطور', desc:'من مختارات هاني، أو أوتس', links:[['أوتس','https://maps.app.goo.gl/KWmdVm9kE7zagPow9?g_st=ac']]},
-    {t:'12:30', cat:'train', title:'القطار إلى كانتربيري', desc:'مقطع تعريفي سريع عن المدينة', links:[['فيديو تعريفي','https://vt.tiktok.com/ZSXdE5t6a/']]},
-    {t:'2:00 عصرًا', cat:'walk', title:'الوصول لمدينة كانتربيري', desc:'', links:[['الموقع','https://maps.app.goo.gl/ufXjCkUxnPyu5Z2fA?g_st=ac']]},
-    {t:'—', cat:'coffee', title:'مايكرو روستري', desc:'', links:[['الموقع','https://maps.app.goo.gl/jT2AwhJ5qa4YSmMk6']]},
-    {t:'—', cat:'food', title:'الغداء — كافيه دي سويلي', desc:'', links:[['الموقع','https://maps.app.goo.gl/Lu2aAQpzRe8SZrqR6?g_st=ac']]},
-    {t:'—', cat:'walk', title:'رحلة البوت', desc:'', links:[['الموقع','https://maps.app.goo.gl/Hb4ne6yp8dJNUUxk8']]},
-    {t:'—', cat:'dessert', title:'تحلية', desc:'استكشفوا خيارات المدينة'},
-    {t:'6:00 (اختياري)', cat:'train', title:'القطار', desc:'وقت مقترح، أو براحتكم'},
-    {t:'—', cat:'food', title:'العشاء', desc:'هناك بكانتربيري أو من المختارات'},
-    {t:'11:30', cat:'walk', title:'العودة للفندق', desc:''},
-    {t:'12:00', cat:'sleep', title:'النوم', desc:''},
+    {time:'9:00 ص', timeType:'fixed', cat:'wake', title:'الاستيقاظ', desc:''},
+    {time:'9:20 ص', timeType:'suggested', cat:'food', title:'الفطور', desc:'من مختارات هاني، أو أوتس', dur:'~٤٠ دقيقة', gap:'وقت حر ~ساعتين ونصف قبل القطار', links:[['أوتس','https://maps.app.goo.gl/KWmdVm9kE7zagPow9?g_st=ac']]},
+    {time:'12:30', timeType:'fixed', cat:'train', title:'القطار إلى كانتربيري', desc:'مقطع تعريفي سريع عن المدينة', links:[['فيديو تعريفي','https://vt.tiktok.com/ZSXdE5t6a/']]},
+    {time:'2:00 عصرًا', timeType:'fixed', cat:'walk', title:'الوصول لمدينة كانتربيري', desc:'', links:[['الموقع','https://maps.app.goo.gl/ufXjCkUxnPyu5Z2fA?g_st=ac']]},
+    {time:'2:15 م', timeType:'suggested', cat:'coffee', title:'مايكرو روستري', desc:'', dur:'~٢٥ دقيقة', links:[['الموقع','https://maps.app.goo.gl/jT2AwhJ5qa4YSmMk6']]},
+    {time:'3:00 م', timeType:'suggested', cat:'food', title:'الغداء — كافيه دي سويلي', desc:'', dur:'~ساعة', links:[['الموقع','https://maps.app.goo.gl/Lu2aAQpzRe8SZrqR6?g_st=ac']]},
+    {time:'4:15 م', timeType:'suggested', cat:'walk', title:'رحلة البوت', desc:'', dur:'~٤٥ دقيقة', links:[['الموقع','https://maps.app.goo.gl/Hb4ne6yp8dJNUUxk8']]},
+    {time:'5:15 م', timeType:'suggested', cat:'dessert', title:'تحلية واستكشاف المدينة', desc:'استكشفوا خيارات المدينة', dur:'~ساعة'},
+    {time:'6:00 (اختياري)', timeType:'fixed', cat:'train', title:'القطار', desc:'وقت مقترح بالجدول الأصلي، أو براحتكم لو تبون تطولون'},
+    {time:'7:00 م', timeType:'suggested', cat:'food', title:'العشاء', desc:'هناك بكانتربيري أو من المختارات', dur:'~ساعة ونصف'},
+    {time:'11:30', timeType:'fixed', cat:'walk', title:'العودة للفندق', desc:''},
+    {time:'12:00', timeType:'fixed', cat:'sleep', title:'النوم', desc:''},
   ]},
-{ date:'الثلاثاء 21 يوليو', eng:'TUE 21', tag:'حدائق ملكية وتسوق', weather:{live:false, hi:24, lo:15, rain:40, cond:'غيوم واحتمال مطر — تقدير أولي', tip:'جاكيت متوسط + مظلة، طقس مثالي لحديقة كيو المغطاة جزئيًا'},
+{ date:'الثلاثاء 21 يوليو', eng:'TUE 21', tag:'حدائق ملكية وتسوق', weather:{live:false, hi:24, lo:15, rain:40, tip:'جاكيت متوسط + مظلة، طقس مناسب لحديقة كيو (تقدير أولي)'},
   events:[
-    {t:'10:30 ص', cat:'wake', title:'الاستيقاظ', desc:''},
-    {t:'11:30', cat:'food', title:'فطور شاي (تي بارتي)', desc:'', links:[['فيا','https://maps.app.goo.gl/wCMjnYZanKy9Q6Jx5'],['ماد هاترر','https://maps.app.goo.gl/cHKwq31FjWr5UJAs9']]},
-    {t:'—', cat:'walk', title:'الحدائق الملكية النباتية (كيو)', desc:''},
-    {t:'—', cat:'coffee', title:'القهوة', desc:'عند حديقة كيو — مقترح'},
-    {t:'—', cat:'walk', title:'ويست فييلد', desc:'', links:[['الموقع','https://maps.app.goo.gl/3x37wjwC4q2oX1mv6?g_st=ac']]},
-    {t:'—', cat:'food', title:'الغداء', desc:'داخل ويست فييلد'},
-    {t:'8:00 مساءً', cat:'train', title:'القطار', desc:''},
-    {t:'—', cat:'food', title:'العشاء — فلات آيرون', desc:'يلزم حجز مبكر', links:[['الموقع','https://maps.app.goo.gl/PQnLjSVqeenQBc8s5']]},
-    {t:'11:00', cat:'walk', title:'العودة للفندق', desc:''},
-    {t:'12:00', cat:'sleep', title:'النوم', desc:''},
+    {time:'10:30 ص', timeType:'fixed', cat:'wake', title:'الاستيقاظ', desc:''},
+    {time:'11:30', timeType:'fixed', cat:'food', title:'فطور شاي (تي بارتي)', desc:'', dur:'~ساعة', links:[['فيا','https://maps.app.goo.gl/wCMjnYZanKy9Q6Jx5'],['ماد هاترر','https://maps.app.goo.gl/cHKwq31FjWr5UJAs9']]},
+    {time:'1:00 م', timeType:'suggested', cat:'walk', title:'الحدائق الملكية النباتية (كيو)', desc:'', dur:'~ساعتين'},
+    {time:'3:00 م', timeType:'suggested', cat:'coffee', title:'القهوة', desc:'عند حديقة كيو — مقترح', dur:'~٢٥ دقيقة'},
+    {time:'3:30 م', timeType:'suggested', cat:'walk', title:'ويست فييلد', desc:'', dur:'~ساعة', links:[['الموقع','https://maps.app.goo.gl/3x37wjwC4q2oX1mv6?g_st=ac']]},
+    {time:'4:30 م', timeType:'suggested', cat:'food', title:'الغداء', desc:'داخل ويست فييلد', dur:'~ساعة', gap:'وقت حر ~ساعتين ونصف قبل القطار'},
+    {time:'8:00 مساءً', timeType:'fixed', cat:'train', title:'القطار', desc:''},
+    {time:'8:45 م', timeType:'suggested', cat:'food', title:'العشاء — فلات آيرون', desc:'يلزم حجز مبكر', dur:'~ساعة ونصف', links:[['الموقع','https://maps.app.goo.gl/PQnLjSVqeenQBc8s5']]},
+    {time:'11:00', timeType:'fixed', cat:'walk', title:'العودة للفندق', desc:''},
+    {time:'12:00', timeType:'fixed', cat:'sleep', title:'النوم', desc:''},
   ]},
-{ date:'الأربعاء 22 يوليو', eng:'WED 22', tag:'أسواق ووسط المدينة', weather:{live:false, hi:25, lo:15, rain:45, cond:'غيوم ومطر بدري — تقدير أولي', tip:'مظلة من الصباح، وبعدها الجو أهدأ — طبقات قابلة للخلع'},
+{ date:'الأربعاء 22 يوليو', eng:'WED 22', tag:'أسواق ووسط المدينة', weather:{live:false, hi:25, lo:15, rain:45, tip:'مظلة من الصباح، وبعدها الجو أهدأ — طبقات قابلة للخلع (تقدير أولي)'},
   events:[
-    {t:'8:30 ص', cat:'wake', title:'الاستيقاظ', desc:''},
-    {t:'10:15', cat:'food', title:'فطور — سكاي قاردن', desc:'', links:[['الموقع','https://maps.app.goo.gl/2Yr1WphksybnAAH38']]},
-    {t:'12:00 ظهرًا', cat:'walk', title:'ليدن هيل ماركت', desc:'', links:[['الموقع','https://maps.app.goo.gl/1u8d2RSXikC44JLj7?g_st=ac']]},
-    {t:'1:00 عصرًا', cat:'coffee', title:'داك آن وافل', desc:'', links:[['الموقع','https://maps.app.goo.gl/TfiuBsfqgQWgCzGK8']]},
-    {t:'1:30', cat:'food', title:'الغداء — بورو ماركت', desc:'', links:[['الموقع','https://maps.app.goo.gl/Kfp1wwhCA24VURVn9']]},
-    {t:'4:00 عصرًا', cat:'walk', title:'كوفنت جاردن والتمشية حواليها', desc:'محلات: سباي جيمز، كاس آرت، فوربدن بلانت، نيلز يارد، السوق الصيني، إم آند إمز', links:[['كوفنت جاردن','https://maps.app.goo.gl/xMfSV2Ucfc5wtBuYA'],['سباي جيمز','https://maps.app.goo.gl/yGaNApUpYsx9A32B7'],['كاس آرت','https://maps.app.goo.gl/hrQLec1VNB8CFzYC8?g_st=ac'],['فوربدن بلانت','https://maps.app.goo.gl/15Y4AvJ1UTbBMnsW8'],['نيلز يارد','https://maps.app.goo.gl/s6qpiuQp9M5uKYyQ8'],['السوق الصيني','https://maps.app.goo.gl/hXbrvqysWrEhvKZJ7'],['إم آند إمز','https://maps.app.goo.gl/NsRmYroBARRAqXje7']]},
-    {t:'—', cat:'dessert', title:'دوناتيلير', desc:'', links:[['الموقع','https://maps.app.goo.gl/rWkJxNuM8n7H5wAW9']]},
-    {t:'—', cat:'walk', title:'لندن آي وبيغ بن (اختياري)', desc:'لو حابين تشوفون معالم لندن الكلاسيكية'},
-    {t:'9:00 مساءً', cat:'food', title:'العشاء — بيرجك (إيراني)', desc:'', links:[['الموقع','https://maps.app.goo.gl/rXqgZbncGnDKYEGk8']]},
-    {t:'11:00', cat:'walk', title:'العودة للفندق', desc:''},
-    {t:'12:00', cat:'sleep', title:'النوم', desc:''},
+    {time:'8:30 ص', timeType:'fixed', cat:'wake', title:'الاستيقاظ', desc:''},
+    {time:'10:15', timeType:'fixed', cat:'food', title:'فطور — سكاي قاردن', desc:'', dur:'~ساعة', links:[['الموقع','https://maps.app.goo.gl/2Yr1WphksybnAAH38']]},
+    {time:'12:00 ظهرًا', timeType:'fixed', cat:'walk', title:'ليدن هيل ماركت', desc:'', links:[['الموقع','https://maps.app.goo.gl/1u8d2RSXikC44JLj7?g_st=ac']]},
+    {time:'1:00 عصرًا', timeType:'fixed', cat:'coffee', title:'داك آن وافل', desc:'', links:[['الموقع','https://maps.app.goo.gl/TfiuBsfqgQWgCzGK8']]},
+    {time:'1:30', timeType:'fixed', cat:'food', title:'الغداء — بورو ماركت', desc:'', dur:'~ساعة', links:[['الموقع','https://maps.app.goo.gl/Kfp1wwhCA24VURVn9']]},
+    {time:'4:00 عصرًا', timeType:'fixed', cat:'walk', title:'كوفنت جاردن والتمشية حواليها', desc:'محلات: سباي جيمز، كاس آرت، فوربدن بلانت، نيلز يارد، السوق الصيني، إم آند إمز', dur:'~ساعتين ونصف', links:[['كوفنت جاردن','https://maps.app.goo.gl/xMfSV2Ucfc5wtBuYA'],['سباي جيمز','https://maps.app.goo.gl/yGaNApUpYsx9A32B7'],['كاس آرت','https://maps.app.goo.gl/hrQLec1VNB8CFzYC8?g_st=ac'],['فوربدن بلانت','https://maps.app.goo.gl/15Y4AvJ1UTbBMnsW8'],['نيلز يارد','https://maps.app.goo.gl/s6qpiuQp9M5uKYyQ8'],['السوق الصيني','https://maps.app.goo.gl/hXbrvqysWrEhvKZJ7'],['إم آند إمز','https://maps.app.goo.gl/NsRmYroBARRAqXje7']]},
+    {time:'6:30 م', timeType:'suggested', cat:'dessert', title:'دوناتيلير', desc:'', dur:'~٢٠ دقيقة', links:[['الموقع','https://maps.app.goo.gl/rWkJxNuM8n7H5wAW9']]},
+    {time:'7:00 م', timeType:'suggested', cat:'walk', title:'لندن آي وبيغ بن (اختياري)', desc:'لو حابين تشوفون معالم لندن الكلاسيكية، نفّذوها لو الوقت يسمح قبل العشا', dur:'~ساعة'},
+    {time:'9:00 مساءً', timeType:'fixed', cat:'food', title:'العشاء — بيرجك (إيراني)', desc:'', dur:'~ساعة', links:[['الموقع','https://maps.app.goo.gl/rXqgZbncGnDKYEGk8']]},
+    {time:'11:00', timeType:'fixed', cat:'walk', title:'العودة للفندق', desc:''},
+    {time:'12:00', timeType:'fixed', cat:'sleep', title:'النوم', desc:''},
   ]},
-{ date:'الخميس 23 يوليو', eng:'THU 23', tag:'يوم التسوق', weather:{live:false, hi:25, lo:15, rain:50, cond:'مطر متوقع — تقدير أولي', tip:'مظلة أساسية اليوم + حذاء مقاوم للماء، أغلب اليوم داخل أسواق ومحلات'},
+{ date:'الخميس 23 يوليو', eng:'THU 23', tag:'يوم التسوق', weather:{live:false, hi:25, lo:15, rain:50, tip:'مظلة أساسية اليوم + حذاء مقاوم للماء، أغلب اليوم داخل أسواق ومحلات (تقدير أولي)'},
   events:[
-    {t:'10:00 ص', cat:'wake', title:'الاستيقاظ', desc:''},
-    {t:'—', cat:'food', title:'الفطور', desc:'من مختارات هاني'},
-    {t:'—', cat:'walk', title:'كامدن ماركت', desc:'', links:[['الموقع','https://maps.app.goo.gl/R6JjoH6MSwec2VZZ9']]},
-    {t:'—', cat:'walk', title:'بابيلون بارك لندن', desc:'ملاهي', links:[['الموقع','https://maps.app.goo.gl/mFkKtcjHBt81sbCq7']]},
-    {t:'—', cat:'coffee', title:'القهوة', desc:'ابحثوا في كامدن ماركت'},
-    {t:'4:00 عصرًا', cat:'train', title:'القطار — العودة', desc:''},
-    {t:'—', cat:'food', title:'الغداء', desc:'تجربة مطاعم قريبة'},
-    {t:'—', cat:'walk', title:'تسوق ولفة بوسط المدينة', desc:'', links:[['أوكسفورد ستريت','https://maps.app.goo.gl/7Mkb9wUE2M1bh4FH7'],['بريمارك','https://maps.app.goo.gl/WsMKNXm62kDDJZDSA'],['ديزني ستور','https://maps.app.goo.gl/51zmyVAP2vaZKF3fA'],['تي كي ماكس','https://maps.app.goo.gl/DQLxsQ2Z7KyzDoNC8'],['ريجنت ستريت','https://maps.app.goo.gl/Hm1vD4byx6Tf7JQG9?g_st=ac']]},
-    {t:'—', cat:'dessert', title:'تحلية', desc:'حسب المكان الي بنكون فيه', links:[['برجر آند لابستر','https://maps.app.goo.gl/N6FNkoA8GJRUhEpF7?g_st=ac'],['فيش آند شيبس','https://maps.app.goo.gl/dprJCoH3nJ9b3DWL7']]},
-    {t:'—', cat:'food', title:'العشاء', desc:'من مختارات هاني'},
-    {t:'11:00', cat:'walk', title:'العودة للفندق', desc:''},
-    {t:'12:00', cat:'sleep', title:'النوم', desc:''},
+    {time:'10:00 ص', timeType:'fixed', cat:'wake', title:'الاستيقاظ', desc:''},
+    {time:'10:20 ص', timeType:'suggested', cat:'food', title:'الفطور', desc:'من مختارات هاني', dur:'~٤٠ دقيقة'},
+    {time:'11:15 ص', timeType:'suggested', cat:'walk', title:'كامدن ماركت', desc:'', dur:'~ساعة ونصف', links:[['الموقع','https://maps.app.goo.gl/R6JjoH6MSwec2VZZ9']]},
+    {time:'12:45 م', timeType:'suggested', cat:'walk', title:'بابيلون بارك لندن', desc:'ملاهي', dur:'~ساعة', links:[['الموقع','https://maps.app.goo.gl/mFkKtcjHBt81sbCq7']]},
+    {time:'1:50 م', timeType:'suggested', cat:'coffee', title:'القهوة', desc:'ابحثوا في كامدن ماركت', dur:'~٢٠ دقيقة', gap:'وقت حر ~ساعتين قبل القطار'},
+    {time:'4:00 عصرًا', timeType:'fixed', cat:'train', title:'القطار — العودة', desc:''},
+    {time:'4:45 م', timeType:'suggested', cat:'food', title:'الغداء', desc:'تجربة مطاعم قريبة', dur:'~ساعة'},
+    {time:'6:00 م', timeType:'suggested', cat:'walk', title:'تسوق ولفة بوسط المدينة', desc:'', dur:'~ساعتين', links:[['أوكسفورد ستريت','https://maps.app.goo.gl/7Mkb9wUE2M1bh4FH7'],['بريمارك','https://maps.app.goo.gl/WsMKNXm62kDDJZDSA'],['ديزني ستور','https://maps.app.goo.gl/51zmyVAP2vaZKF3fA'],['تي كي ماكس','https://maps.app.goo.gl/DQLxsQ2Z7KyzDoNC8'],['ريجنت ستريت','https://maps.app.goo.gl/Hm1vD4byx6Tf7JQG9?g_st=ac']]},
+    {time:'8:00 م', timeType:'suggested', cat:'dessert', title:'تحلية', desc:'حسب المكان الي بنكون فيه', dur:'~٣٠ دقيقة', links:[['برجر آند لابستر','https://maps.app.goo.gl/N6FNkoA8GJRUhEpF7?g_st=ac'],['فيش آند شيبس','https://maps.app.goo.gl/dprJCoH3nJ9b3DWL7']]},
+    {time:'8:45 م', timeType:'suggested', cat:'food', title:'العشاء', desc:'من مختارات هاني', dur:'~ساعة ونصف', gap:'يتبقى ~٤٥ دقيقة قبل العودة'},
+    {time:'11:00', timeType:'fixed', cat:'walk', title:'العودة للفندق', desc:''},
+    {time:'12:00', timeType:'fixed', cat:'sleep', title:'النوم', desc:''},
   ]},
-{ date:'الجمعة 24 يوليو', eng:'FRI 24', tag:'وداع بقية العائلة', weather:{live:false, hi:22, lo:12, rain:30, cond:'غيوم — تقدير أولي', tip:'يوم أخف طقسًا، سترة خفيفة تكفي، ركّزوا على الراحة قبل الرحلة'},
+{ date:'الجمعة 24 يوليو', eng:'FRI 24', tag:'وداع بقية العائلة', weather:{live:false, hi:22, lo:12, rain:30, tip:'يوم أخف طقسًا، سترة خفيفة تكفي، ركّزوا على الراحة قبل الرحلة (تقدير أولي)'},
   events:[
-    {t:'9:00 ص', cat:'wake', title:'الاستيقاظ', desc:''},
-    {t:'—', cat:'food', title:'فطور سوا', desc:'من مختارات هاني'},
-    {t:'2:40 عصرًا', cat:'flight', title:'إقلاع طيارة بقية العائلة', desc:''},
-    {t:'—', cat:'walk', title:'تمشية براحتنا', desc:'ريلاكسنق'},
-    {t:'—', cat:'coffee', title:'قهوة براحتنا', desc:''},
-    {t:'—', cat:'food', title:'غداء براحتنا', desc:''},
-    {t:'—', cat:'dessert', title:'تحلية براحتنا', desc:''},
-    {t:'—', cat:'food', title:'عشاء براحتنا', desc:''},
-    {t:'12:00', cat:'sleep', title:'النوم', desc:''},
+    {time:'9:00 ص', timeType:'fixed', cat:'wake', title:'الاستيقاظ', desc:''},
+    {time:'9:20 ص', timeType:'suggested', cat:'food', title:'فطور سوا', desc:'من مختارات هاني', dur:'~ساعة', gap:'وقت حر ~٤ ساعات للتجهيز والوداع قبل الرحلة'},
+    {time:'2:40 عصرًا', timeType:'fixed', cat:'flight', title:'إقلاع طيارة بقية العائلة', desc:''},
+    {time:'3:00 عصرًا', timeType:'fixed', cat:'food', title:'الغداء — ذا هيرون (تايلندي)', desc:'بعد توديع الأقارب — لمن تبقى من العائلة', dur:'~ساعة', links:[['الموقع','https://maps.app.goo.gl/39sS3vmN1fxGvvdL7?g_st=ac']]},
+    {time:'', timeType:'free', cat:'walk', title:'تمشية', desc:'براحتنا'},
+    {time:'', timeType:'free', cat:'coffee', title:'القهوة', desc:'براحتنا'},
+    {time:'', timeType:'free', cat:'dessert', title:'تحلية', desc:'براحتنا'},
+    {time:'', timeType:'free', cat:'food', title:'العشاء', desc:'براحتنا'},
+    {time:'12:00', timeType:'fixed', cat:'sleep', title:'النوم', desc:''},
   ]},
 { date:'السبت 25 يوليو', eng:'SAT 25', tag:'عودتنا', weather:null,
   events:[
-    {t:'11:00 ص', cat:'wake', title:'الاستيقاظ', desc:''},
-    {t:'—', cat:'food', title:'فطور براحتنا', desc:''},
-    {t:'—', cat:'walk', title:'تمشية براحتنا', desc:''},
-    {t:'—', cat:'coffee', title:'قهوة براحتنا', desc:''},
-    {t:'—', cat:'food', title:'غداء براحتنا', desc:''},
-    {t:'5:00 عصرًا', cat:'taxi', title:'التوجه إلى المطار', desc:''},
-    {t:'10:00 مساءً', cat:'flight', title:'إقلاع الطائرة', desc:''},
-    {t:'6:30 فجرًا', cat:'arrival', title:'الوصول إلى جدة', desc:'وصلنا بالسلامة! 🇸🇦'},
+    {time:'11:00 ص', timeType:'fixed', cat:'wake', title:'الاستيقاظ', desc:''},
+    {time:'', timeType:'free', cat:'food', title:'فطور', desc:'براحتنا'},
+    {time:'', timeType:'free', cat:'walk', title:'تمشية', desc:'براحتنا'},
+    {time:'', timeType:'free', cat:'coffee', title:'القهوة', desc:'براحتنا'},
+    {time:'', timeType:'free', cat:'food', title:'غداء', desc:'براحتنا', gap:'لديكم ~٦ ساعات قبل التوجه للمطار'},
+    {time:'5:00 عصرًا', timeType:'fixed', cat:'taxi', title:'التوجه إلى المطار', desc:''},
+    {time:'10:00 مساءً', timeType:'fixed', cat:'flight', title:'إقلاع الطائرة', desc:''},
+    {time:'6:30 فجرًا', timeType:'fixed', cat:'arrival', title:'الوصول إلى جدة', desc:'وصلنا بالسلامة! 🇸🇦'},
   ]},
-];
+];}
+
+/* ================= STATE ================= */
+let days = loadDays();
+let editMode = false;
+let modalCtx = {dayIndex:null, eventIndex:null};
+
+function loadDays(){
+  try{
+    const raw = localStorage.getItem('london_days_v2');
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return DEFAULT_DAYS();
+}
+function saveDays(){ try{ localStorage.setItem('london_days_v2', JSON.stringify(days)); }catch(e){} }
+function resetDays(){
+  if(!confirm('استعادة الجدول الأصلي؟ أي تعديلات سويتوها بتنمسح.')) return;
+  days = DEFAULT_DAYS();
+  saveDays();
+  renderAll();
+  showToast('تم استعادة الجدول الأصلي');
+}
 
 /* ================= RENDER ================= */
-function esc(s){return (s||'').toString()}
+function esc(s){return (s===undefined||s===null)?'':s.toString()}
 
 function eventLinks(ev){
-  if(!ev.links) return '';
+  if(!ev.links || !ev.links.length) return '';
   return '<div class="sub-links">'+ev.links.map(l=>`<a href="${l[1]}" target="_blank">📍 ${esc(l[0])} ↗</a>`).join('')+'</div>';
+}
+
+function timeCell(ev){
+  if(ev.timeType==='free'){
+    return `<div>🕊️<span class="sugg-tag">براحتكم</span></div>`;
+  }
+  if(ev.timeType==='suggested'){
+    return `<div>≈ ${esc(ev.time)}<span class="sugg-tag">وقت مقترح</span></div>`;
+  }
+  return `<div>${esc(ev.time)}</div>`;
 }
 
 function renderDays(){
   const wrap = document.getElementById('days');
   let html = '';
   days.forEach((d,i)=>{
-    const st = LINE_COLORS[i];
+    const st = LINE_COLORS[i%LINE_COLORS.length];
     html += `<section class="day container" id="day-${i}" style="--st:${st}">
       <div class="day-head">
         <div class="day-num" style="--st:${st}">${i+1}</div>
@@ -426,13 +498,24 @@ function renderDays(){
           <div class="eng">${esc(d.eng)}</div>
         </div>
         ${d.weather ? `<div class="day-badge"><span class="tag ${d.weather.live?'live':'est'}">${d.weather.live?'مباشر':'تقديري'}</span> 🌡️ ${d.weather.hi}° / ${d.weather.lo}° · 🌧️ ${d.weather.rain}%</div>` : ''}
+        <div class="day-actions">
+          ${editMode?`<button class="icon-btn primary" onclick="openAddEvent(${i})">＋ فعالية</button>`:''}
+          <button class="icon-btn" onclick="exportDay(${i})">📤 تصدير صورة</button>
+        </div>
       </div>
       <div class="timeline">
-        ${d.events.map(ev=>{
+        ${d.events.map((ev,j)=>{
           const c = CAT_LABELS[ev.cat];
           return `<div class="event ${c[2]}">
-            <div class="time">${esc(ev.t)}</div>
-            <div class="body"><b>${c[0]} ${esc(ev.title)}</b>${ev.desc?`<p>${esc(ev.desc)}</p>`:''}${eventLinks(ev)}</div>
+            <div class="time">${timeCell(ev)}</div>
+            <div class="body">
+              <b>${c[0]} ${esc(ev.title)}</b>
+              ${ev.desc?`<p>${esc(ev.desc)}</p>`:''}
+              ${ev.dur?`<span class="dur">⏱️ ${esc(ev.dur)}</span>`:''}
+              ${ev.gap?`<span class="gap-note">ℹ️ ${esc(ev.gap)}</span>`:''}
+              ${eventLinks(ev)}
+            </div>
+            <div class="evt-actions">${editMode?`<button onclick="openEditEvent(${i},${j})">✏️</button><button onclick="quickDelete(${i},${j})">🗑️</button>`:''}</div>
           </div>`;
         }).join('')}
       </div>
@@ -443,8 +526,9 @@ function renderDays(){
 
 function renderTube(){
   const track = document.getElementById('tubeTrack');
+  track.querySelectorAll('.station').forEach(n=>n.remove());
   days.forEach((d,i)=>{
-    const st = LINE_COLORS[i];
+    const st = LINE_COLORS[i%LINE_COLORS.length];
     const btn = document.createElement('button');
     btn.className = 'station'; btn.style.setProperty('--st', st);
     btn.innerHTML = `<div class="ring"></div><div class="lbl"><b>${esc(d.date.split(' ')[0])}</b>${esc(d.date.split(' ').slice(1).join(' '))}<span class="eng">${esc(d.eng)}</span></div>`;
@@ -455,10 +539,11 @@ function renderTube(){
 
 function renderQuickNav(){
   const nav = document.getElementById('quicknav');
+  nav.innerHTML = '';
   days.forEach((d,i)=>{
     const dot = document.createElement('div');
     dot.className = 'qn-item';
-    dot.style.background = LINE_COLORS[i];
+    dot.style.background = LINE_COLORS[i%LINE_COLORS.length];
     dot.title = d.date;
     dot.onclick = ()=> document.getElementById('day-'+i).scrollIntoView({behavior:'smooth', block:'start'});
     nav.appendChild(dot);
@@ -485,8 +570,123 @@ function renderLegend(){
   const legend = document.getElementById('legend');
   legend.innerHTML = Object.keys(CAT_LABELS).map(k=>{
     const c = CAT_LABELS[k];
-    return `<span><i style="background:var(--cat, #999)" class="${c[2]}"></i>${c[0]} ${c[1]}</span>`;
+    return `<span><i class="${c[2]}" style="background:var(--cat)"></i>${c[0]} ${c[1]}</span>`;
   }).join('');
+}
+
+function renderAll(){
+  renderTube();
+  renderQuickNav();
+  renderWeather();
+  renderDays();
+  renderLegend();
+}
+
+/* ================= EDIT MODE ================= */
+function toggleEdit(){
+  editMode = !editMode;
+  document.getElementById('editToggle').classList.toggle('active', editMode);
+  document.getElementById('editToggle').textContent = editMode? '✅ إنهاء التعديل' : '✏️ تعديل الجدول';
+  renderDays();
+}
+
+function openAddEvent(dayIndex){
+  modalCtx = {dayIndex, eventIndex:null};
+  document.getElementById('modalTitle').textContent = 'إضافة فعالية — ' + days[dayIndex].date;
+  document.getElementById('f-time').value='';
+  document.getElementById('f-cat').value='walk';
+  document.getElementById('f-title').value='';
+  document.getElementById('f-desc').value='';
+  document.getElementById('f-dur').value='';
+  document.getElementById('f-link').value='';
+  document.getElementById('deleteBtn').style.display='none';
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+function openEditEvent(dayIndex, eventIndex){
+  modalCtx = {dayIndex, eventIndex};
+  const ev = days[dayIndex].events[eventIndex];
+  document.getElementById('modalTitle').textContent = 'تعديل فعالية — ' + days[dayIndex].date;
+  document.getElementById('f-time').value= ev.timeType==='free' ? '' : ev.time;
+  document.getElementById('f-cat').value= ev.cat;
+  document.getElementById('f-title').value= ev.title;
+  document.getElementById('f-desc').value= ev.desc||'';
+  document.getElementById('f-dur').value= ev.dur||'';
+  document.getElementById('f-link').value= (ev.links&&ev.links[0])? ev.links[0][1] : '';
+  document.getElementById('deleteBtn').style.display='inline-block';
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+function closeModal(){ document.getElementById('modalBackdrop').classList.remove('open'); }
+
+function saveFromModal(){
+  const time = document.getElementById('f-time').value.trim();
+  const cat = document.getElementById('f-cat').value;
+  const title = document.getElementById('f-title').value.trim();
+  const desc = document.getElementById('f-desc').value.trim();
+  const dur = document.getElementById('f-dur').value.trim();
+  const link = document.getElementById('f-link').value.trim();
+  if(!title){ showToast('لازم تكتب عنوان للفعالية'); return; }
+  const ev = {
+    time: time || '',
+    timeType: time ? 'fixed' : 'free',
+    cat, title, desc, dur: dur||undefined,
+    links: link ? [['الموقع', link]] : undefined
+  };
+  const {dayIndex, eventIndex} = modalCtx;
+  if(eventIndex===null){
+    days[dayIndex].events.push(ev);
+  }else{
+    days[dayIndex].events[eventIndex] = ev;
+  }
+  saveDays();
+  closeModal();
+  renderDays();
+  showToast('تم الحفظ');
+}
+function deleteFromModal(){
+  const {dayIndex, eventIndex} = modalCtx;
+  if(eventIndex===null) return;
+  days[dayIndex].events.splice(eventIndex,1);
+  saveDays();
+  closeModal();
+  renderDays();
+  showToast('تم الحذف');
+}
+function quickDelete(dayIndex, eventIndex){
+  if(!confirm('حذف هذه الفعالية؟')) return;
+  days[dayIndex].events.splice(eventIndex,1);
+  saveDays();
+  renderDays();
+  showToast('تم الحذف');
+}
+
+/* ================= EXPORT DAY AS IMAGE ================= */
+function exportDay(dayIndex){
+  const el = document.getElementById('day-'+dayIndex);
+  const wasEdit = editMode;
+  document.body.classList.add('export-mode');
+  showToast('جاري تجهيز الصورة...');
+  html2canvas(el, {backgroundColor:'#f3f6f9', scale:2, useCORS:true}).then(canvas=>{
+    document.body.classList.remove('export-mode');
+    const link = document.createElement('a');
+    const dayName = days[dayIndex].date.replace(/\s+/g,'-');
+    link.download = 'لندن-'+dayName+'.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('تم تنزيل الصورة ✅');
+  }).catch(()=>{
+    document.body.classList.remove('export-mode');
+    showToast('صار خطأ بالتصدير، حاول مرة ثانية');
+  });
+}
+
+/* ================= TOAST ================= */
+let toastTimer=null;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
 }
 
 /* ================= COUNTDOWN ================= */
@@ -514,7 +714,7 @@ function startCountdown(){
   setInterval(tick, 1000);
 }
 
-/* ================= CHECKLIST (localStorage) ================= */
+/* ================= CHECKLIST ================= */
 const DEFAULT_ITEMS = ['جوازات وتذاكر السفر','محول كهرباء بريطاني (Type G)','جاكيت مقاوم للمطر','مظلة صغيرة','حذاء مريح للمشي','أدوية أساسية','شواحن وباور بانك','ملابس طبقات (بارد مسا)','سجادة صلاة صغيرة / بوصلة قبلة بالجوال'];
 
 function loadChecklist(){
@@ -524,9 +724,7 @@ function loadChecklist(){
   }catch(e){}
   return DEFAULT_ITEMS.map(t=>({text:t, done:false}));
 }
-function saveChecklist(items){
-  try{ localStorage.setItem('london_checklist', JSON.stringify(items)); }catch(e){}
-}
+function saveChecklist(items){ try{ localStorage.setItem('london_checklist', JSON.stringify(items)); }catch(e){} }
 let checklistItems = loadChecklist();
 
 function renderChecklist(){
@@ -551,50 +749,9 @@ document.addEventListener('keydown', e=>{
   if(e.target && e.target.id==='newItem' && e.key==='Enter') addItem();
 });
 
-/* ================= ALBUM (localStorage) ================= */
-function loadAlbum(){
-  try{
-    const raw = localStorage.getItem('london_album');
-    if(raw) return JSON.parse(raw);
-  }catch(e){}
-  return {};
-}
-function saveAlbum(a){ try{ localStorage.setItem('london_album', JSON.stringify(a)); }catch(e){} }
-let albumData = loadAlbum();
-
-function renderAlbum(){
-  const grid = document.getElementById('album');
-  const SLOTS = 6;
-  let html = '';
-  for(let i=0;i<SLOTS;i++){
-    const img = albumData[i];
-    html += `<label class="slot">
-      ${img ? `<img src="${img}">` : `<span class="plus">＋</span>`}
-      <input type="file" accept="image/*" onchange="onPhoto(event, ${i})">
-    </label>`;
-  }
-  grid.innerHTML = html;
-}
-function onPhoto(e, idx){
-  const file = e.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ()=>{
-    albumData[idx] = reader.result;
-    saveAlbum(albumData);
-    renderAlbum();
-  };
-  reader.readAsDataURL(file);
-}
-
 /* ================= INIT ================= */
-renderTube();
-renderQuickNav();
-renderWeather();
-renderDays();
-renderLegend();
+renderAll();
 renderChecklist();
-renderAlbum();
 startCountdown();
 </script>
 </body>
